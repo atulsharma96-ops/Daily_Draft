@@ -1,0 +1,429 @@
+{% extends 'baseadmin.html' %}
+{% load static %}
+
+{% block title %}
+Admin || Home
+{% endblock %}
+
+{% block data %}
+
+<style>
+    /* ── Stats Cards ─────────────────────────────── */
+    .stat-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px 24px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        border-left: 4px solid transparent;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.10);
+    }
+    .stat-card.orange  { border-left-color: #FF6B35; }
+    .stat-card.blue    { border-left-color: #3B82F6; }
+    .stat-card.green   { border-left-color: #10B981; }
+    .stat-card.purple  { border-left-color: #8B5CF6; }
+
+    .stat-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        flex-shrink: 0;
+    }
+    .stat-icon.orange  { background: #FFF0EB; color: #FF6B35; }
+    .stat-icon.blue    { background: #EFF6FF; color: #3B82F6; }
+    .stat-icon.green   { background: #ECFDF5; color: #10B981; }
+    .stat-icon.purple  { background: #F5F3FF; color: #8B5CF6; }
+
+    .stat-info .stat-label {
+        font-size: 12px;
+        color: #94a3b8;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 4px;
+    }
+    .stat-info .stat-value {
+        font-size: 28px;
+        font-weight: 800;
+        color: #1A2F50;
+        line-height: 1;
+    }
+
+    /* ── Section Heading ─────────────────────────── */
+    .section-heading {
+        font-size: 16px;
+        font-weight: 700;
+        color: #1A2F50;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .section-heading::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #e2e8f0;
+    }
+
+    /* ── Quick Actions ───────────────────────────── */
+    .quick-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 18px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none;
+        transition: all 0.2s;
+        border: 2px solid transparent;
+        color: #fff;
+    }
+    .quick-btn.primary {
+        background: #FF6B35;
+    }
+    .quick-btn.primary:hover {
+        background: #e85a25;
+        color: #fff;
+    }
+    .quick-btn.outline {
+        background: transparent;
+        border-color: #1A2F50;
+        color: #1A2F50;
+    }
+    .quick-btn.outline:hover {
+        background: #1A2F50;
+        color: #fff;
+    }
+
+    /* ── Recent Blogs Table ──────────────────────── */
+    .blog-table-wrap {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        overflow: hidden;
+    }
+    .blog-table-wrap table {
+        margin: 0;
+    }
+    .blog-table-wrap thead th {
+        background: #1A2F50;
+        color: #94a3b8;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        border: none;
+        padding: 12px 16px;
+    }
+    .blog-table-wrap tbody td {
+        padding: 12px 16px;
+        vertical-align: middle;
+        border-color: #f1f5f9;
+        font-size: 14px;
+        color: #334155;
+    }
+    .blog-table-wrap tbody tr:hover {
+        background: #f8fafc;
+    }
+    .blog-thumb {
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 2px solid #e2e8f0;
+    }
+    .blog-title-text {
+        font-weight: 600;
+        color: #1A2F50;
+        font-size: 13px;
+        max-width: 180px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .blog-cat {
+        font-size: 11px;
+        color: #94a3b8;
+    }
+
+    /* Status badges */
+    .badge-published {
+        background: #ECFDF5;
+        color: #10B981;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+    .badge-draft {
+        background: #FFF7ED;
+        color: #F59E0B;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    /* Action icons */
+    .action-btns a {
+        color: #94a3b8;
+        font-size: 15px;
+        transition: color 0.2s;
+    }
+    .action-btns a:hover { color: #FF6B35; }
+    .action-btns a.del:hover { color: #ef4444; }
+
+    /* ── Top Blogs ───────────────────────────────── */
+    .top-blog-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid #f1f5f9;
+    }
+    .top-blog-item:last-child { border-bottom: none; }
+    .top-rank {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: #1A2F50;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .top-rank.gold   { background: #FF6B35; }
+    .top-rank.silver { background: #64748b; }
+    .top-blog-title {
+        flex: 1;
+        font-size: 13px;
+        font-weight: 600;
+        color: #1A2F50;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .top-blog-views {
+        font-size: 12px;
+        color: #94a3b8;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    /* Fade-in animation */
+    .fade-up {
+        opacity: 0;
+        transform: translateY(16px);
+        animation: fadeUp 0.4s ease forwards;
+    }
+    @keyframes fadeUp {
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up:nth-child(1) { animation-delay: 0.05s; }
+    .fade-up:nth-child(2) { animation-delay: 0.10s; }
+    .fade-up:nth-child(3) { animation-delay: 0.15s; }
+    .fade-up:nth-child(4) { animation-delay: 0.20s; }
+</style>
+
+<!-- ── Page Header ─────────────────────────────────────── -->
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+        <h4 class="fw-800 mb-0" style="color:#1A2F50; font-weight:800;">Admin Home</h4>
+        <p class="mb-0 mt-1" style="color:#94a3b8; font-size:13px;">Welcome back! Here's what's happening today.</p>
+    </div>
+    <a href="{% url 'addadmin' %}" class="quick-btn primary">
+        <i class="bi bi-plus-lg"></i> New Blog
+    </a>
+</div>
+
+<!-- ── Stats Cards ─────────────────────────────────────── -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3 fade-up">
+        <div class="stat-card orange">
+            <div class="stat-icon orange"><i class="bi bi-journals"></i></div>
+            <div class="stat-info">
+                <div class="stat-label">Total Blogs</div>
+                <div class="stat-value">{{ total_blogs|default:"24" }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3 fade-up">
+        <div class="stat-card green">
+            <div class="stat-icon green"><i class="bi bi-check-circle"></i></div>
+            <div class="stat-info">
+                <div class="stat-label">Published</div>
+                <div class="stat-value">{{ published_blogs|default:"18" }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3 fade-up">
+        <div class="stat-card blue">
+            <div class="stat-icon blue"><i class="bi bi-file-earmark-text"></i></div>
+            <div class="stat-info">
+                <div class="stat-label">Drafts</div>
+                <div class="stat-value">{{ draft_blogs|default:"6" }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3 fade-up">
+        <div class="stat-card purple">
+            <div class="stat-icon purple"><i class="bi bi-eye"></i></div>
+            <div class="stat-info">
+                <div class="stat-label">Total Views</div>
+                <div class="stat-value">{{ total_views|default:"2.4k" }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ── Main Row: Recent Blogs + Side Panel ────────────── -->
+<div class="row g-3">
+
+    <!-- Recent Blogs Table -->
+    <div class="col-lg-8">
+        <div class="section-heading"><i class="bi bi-clock-history"></i> Recent Blogs</div>
+        <div class="blog-table-wrap">
+            <table class="table table-borderless">
+                <thead>
+                    <tr>
+                        <th>Blog</th>
+                        <th class="d-none d-md-table-cell">Category</th>
+                        <th>Status</th>
+                        <th class="d-none d-sm-table-cell">Date</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for blog in recent_blogs %}
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                {% if blog.image %}
+                                <img src="{{ blog.image.url }}" class="blog-thumb" alt="">
+                                {% else %}
+                                <div class="blog-thumb d-flex align-items-center justify-content-center"
+                                    style="background:#f1f5f9;">
+                                    <i class="bi bi-image text-secondary"></i>
+                                </div>
+                                {% endif %}
+                                <div class="blog-title-text">{{ blog.title }}</div>
+                            </div>
+                        </td>
+                        <td class="d-none d-md-table-cell">
+                            <span class="blog-cat">{{ blog.category|default:"General" }}</span>
+                        </td>
+                        <td>
+                            {% if blog.is_published %}
+                            <span class="badge-published">Published</span>
+                            {% else %}
+                            <span class="badge-draft">Draft</span>
+                            {% endif %}
+                        </td>
+                        <td class="d-none d-sm-table-cell" style="color:#94a3b8; font-size:12px;">
+                            {{ blog.created_at|date:"d M Y"|default:"21 Feb 2026" }}
+                        </td>
+                        <td>
+                            <div class="action-btns d-flex gap-2">
+                                <a href="#" title="Edit"><i class="bi bi-pencil-square"></i></a>
+                                <a href="#" class="del" title="Delete"><i class="bi bi-trash3"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <!-- Dummy rows shown when no data yet -->
+                    {% for i in "123" %}
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="blog-thumb d-flex align-items-center justify-content-center"
+                                    style="background:#f1f5f9;">
+                                    <i class="bi bi-image text-secondary"></i>
+                                </div>
+                                <div class="blog-title-text">Sample Blog Title {{ forloop.counter }}</div>
+                            </div>
+                        </td>
+                        <td class="d-none d-md-table-cell"><span class="blog-cat">Technology</span></td>
+                        <td>
+                            {% if forloop.counter|divisibleby:3 %}
+                            <span class="badge-draft">Draft</span>
+                            {% else %}
+                            <span class="badge-published">Published</span>
+                            {% endif %}
+                        </td>
+                        <td class="d-none d-sm-table-cell" style="color:#94a3b8; font-size:12px;">21 Feb 2026</td>
+                        <td>
+                            <div class="action-btns d-flex gap-2">
+                                <a href="#"><i class="bi bi-pencil-square"></i></a>
+                                <a href="#" class="del"><i class="bi bi-trash3"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Side Panel -->
+    <div class="col-lg-4 d-flex flex-column gap-3">
+
+        <!-- Quick Actions -->
+        <div>
+            <div class="section-heading"><i class="bi bi-lightning-charge"></i> Quick Actions</div>
+            <div class="d-flex flex-column gap-2">
+                <a href="{% url 'addadmin' %}" class="quick-btn primary">
+                    <i class="bi bi-plus-square"></i> Add New Blog
+                </a>
+                <a href="{% url 'showadmin' %}" class="quick-btn outline">
+                    <i class="bi bi-grid"></i> View All Blogs
+                </a>
+            </div>
+        </div>
+
+        <!-- Top Performing Blogs -->
+        <div>
+            <div class="section-heading"><i class="bi bi-bar-chart"></i> Top Blogs</div>
+            <div class="bg-white rounded-3 p-3" style="box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
+                {% for blog in top_blogs %}
+                <div class="top-blog-item">
+                    <div class="top-rank {% if forloop.counter == 1 %}gold{% elif forloop.counter == 2 %}silver{% endif %}">
+                        {{ forloop.counter }}
+                    </div>
+                    <div class="top-blog-title">{{ blog.title }}</div>
+                    <div class="top-blog-views"><i class="bi bi-eye me-1"></i>{{ blog.views }}</div>
+                </div>
+                {% empty %}
+                <!-- Dummy top blogs -->
+                {% for item in "123" %}
+                <div class="top-blog-item">
+                    <div class="top-rank {% if forloop.counter == 1 %}gold{% elif forloop.counter == 2 %}silver{% endif %}">
+                        {{ forloop.counter }}
+                    </div>
+                    <div class="top-blog-title">Top Blog Title {{ forloop.counter }}</div>
+                    <div class="top-blog-views"><i class="bi bi-eye me-1"></i>{{ forloop.counter }}20</div>
+                </div>
+                {% endfor %}
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

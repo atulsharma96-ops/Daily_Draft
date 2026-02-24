@@ -1,0 +1,283 @@
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #EEF2F7;
+}
+
+.navbar {
+    background-color: #1A2F50;
+    padding: 12px 0;
+}
+
+
+#navbar_logo {
+    height: 40px;
+    /* width: 100px; */
+    width: auto;
+    object-fit: cover;
+    border-bottom: 2px solid #FF6B35;
+}
+
+#navbar_heading {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-size: 22px;
+    margin-top: 15px;
+}
+
+.nav-item .nav-link {
+    color: #CBD5E1;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    padding: 6px 12px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-item .nav-link:hover {
+    color: #FFFFFF;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    background-color: #FF6B35;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+    width: 90%;
+}
+
+.dropdown-toggle::after {
+    display: none !important;
+}
+
+.bg-btn {
+    background-color: #FF6B35;
+    color: #e3e3e3;
+    border: none;
+}
+
+.bg-btn:hover {
+    color: #FFFFFF;
+    background-color: #FF6B35;
+}
+
+.bg-btn:focus,
+.bg-btn:active {
+    background-color: #FF6B35 !important;
+    color: #FFFFFF;
+    box-shadow: none !important;
+    outline: none;
+}
+
+/* navbar end */
+
+/* login page start */
+.login-container {
+    display: flex;
+    height: 91vh;
+}
+
+.left {
+    background-image:
+        linear-gradient(rgba(26, 47, 80, 0.7),
+            rgba(26, 47, 80, 0.7)),
+        url("../images/login.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.lwrap {
+    min-height: 91vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.mid {
+    margin: auto 0;
+}
+
+.brand {
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-top: 2vh;
+}
+
+.left h1 {
+    font-size: 48px;
+    font-weight: 600;
+    margin: 20px 0 10px;
+}
+
+.left p {
+    font-size: 18px;
+    max-width: 420px;
+    opacity: 0.85;
+}
+
+.ftext {
+    font-size: 14px;
+    opacity: 0.7;
+    margin-bottom: 2vh;
+}
+
+.title {
+    color: #1A2F50;
+    font-weight: 600;
+}
+
+.forgot-link {
+    color: #FF6B35;
+    text-decoration: none;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+/* divider */
+.divider {
+    text-align: center;
+    position: relative;
+    font-size: 14px;
+    color: #888;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 35%;
+    height: 1px;
+    background: #ddd;
+}
+
+.divider::before {
+    left: 0;
+}
+
+.divider::after {
+    right: 0;
+}
+
+
+.google {
+    border: 1px solid #ddd;
+    background: #fff;
+    font-weight: 500;
+    color: #444;
+}
+
+.google:hover {
+    background: #f8f9fa;
+}
+
+
+/* input focus accent */
+.form-control:focus {
+    border-color: #FF6B35;
+    box-shadow: 0 0 0 0.15rem rgba(255, 107, 53, 0.25);
+}
+
+/* login page end */
+/* footer  */
+.app-footer {
+    background-color: #1A2F50;
+    color: #CBD5E1;
+    padding: 40px 24px 20px;
+}
+
+.footer-logo {
+    height: 40px;
+    margin-bottom: 10px;
+}
+
+.footer-title {
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.footer-desc {
+    font-size: 14px;
+    color: #CBD5E1;
+    margin-top: 10px;
+}
+
+.footer-heading {
+    color: #FFFFFF;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.footer-links,
+.footer-contact {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li,
+.footer-contact li {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.footer-links a {
+    color: #CBD5E1;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: #FFFFFF;
+}
+
+.footer-social a {
+    color: #CBD5E1;
+    font-size: 18px;
+    margin-right: 12px;
+}
+
+.footer-social a:hover {
+    color: #FFFFFF;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 12px;
+    font-size: 13px;
+    color: #94A3B8;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 420px;
+
+}
+
+.blog-img {
+    height: 260px;
+    object-fit: cover;
+}
+
+.blog-card {
+    transition: all .3s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, .08);
+}
+

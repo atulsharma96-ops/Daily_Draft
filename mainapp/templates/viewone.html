@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+{{ data.title }}
+{% endblock %}
+
+{% block data %}
+<div class="container py-4 py-md-5">
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-11 col-lg-10 col-xl-10">
+
+            <article class="bg-white p-4 p-md-5 rounded-4 shadow-sm">
+
+                <!-- Badge -->
+                <div class="mb-3">
+                    <span class="badge bg-dark-subtle text-dark fw-medium px-3 py-2 rounded-pill">
+                        Blog Post
+                    </span>
+                </div>
+
+                <!-- Title -->
+                <h1 class="fw-bold mb-3">
+                    {{ data.title }}
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="text-secondary mb-4">
+                    {{ data.subtitle }}
+                </p>
+
+                <!-- Author Section (Responsive) -->
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center border-top border-bottom py-3 mb-4">
+
+                    <div class="mb-2 mb-md-0">
+                        <h6 class="mb-1 fw-semibold">{{ data.author }}</h6>
+                        <small class="text-muted">
+                            Published {{ data.published_at|date:"F d, Y" }}, {{ data.published_at|time:"H:i" }}•
+                            Updated {{ data.updated_at|date:"F d, Y" }}
+                        </small>
+                    </div>
+
+                </div>
+
+                <!-- Featured Image -->
+                {% if data.image %}
+                <div class="mb-4">
+                    <img src="{{ data.image.url }}"
+                         alt="{{ data.title }}"
+                         class="img-fluid rounded-4 w-100">
+                </div>
+                {% endif %}
+
+                <!-- Content -->
+                <div class="fs-6 fs-md-5 lh-lg text-dark">
+                    {{ data.cotent|linebreaks }}
+                </div>
+
+                <hr class="my-4 my-md-5">
+
+                <!-- Footer -->
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center">
+
+                    <span class="text-muted small mb-3 mb-sm-0">
+                        Written by <strong>{{ data.author }}</strong>
+                    </span>
+
+                    <a href="{% url 'viewall' %}" class="btn btn-outline-dark btn-sm rounded-pill px-3">
+                        ← Back to Blogs
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}
